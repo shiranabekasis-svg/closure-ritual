@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 37 33% 95%;
+    --foreground: 197 96% 18%;
+    --card: 37 33% 95%;
+    --card-foreground: 197 96% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 197 96% 18%;
+    --primary: 197 96% 18%;
+    --primary-foreground: 37 33% 95%;
+    --secondary: 20 50% 76%;
+    --secondary-foreground: 197 96% 18%;
+    --muted: 36 30% 90%;
+    --muted-foreground: 197 40% 35%;
+    --accent: 43 52% 56%;
+    --accent-foreground: 197 96% 18%;
+    --destructive: 10 93% 60%;
+    --destructive-foreground: 37 33% 95%;
+    --border: 36 25% 82%;
+    --input: 36 25% 82%;
+    --ring: 43 52% 56%;
+    --radius: 0.5rem;
+    --gold: 43 52% 56%;
+    --gold-foreground: 0 0% 100%;
+    --cream: 37 33% 95%;
+    --cream-dark: 36 30% 90%;
+    --warm: 20 50% 76%;
+    --coral: 10 93% 60%;
+    --deep: 197 96% 18%;
+    --sidebar-background: 37 33% 95%;
+    --sidebar-foreground: 197 96% 18%;
+    --sidebar-primary: 197 96% 18%;
+    --sidebar-primary-foreground: 37 33% 95%;
+    --sidebar-accent: 36 30% 90%;
+    --sidebar-accent-foreground: 197 96% 18%;
+    --sidebar-border: 36 25% 82%;
+    --sidebar-ring: 43 52% 56%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 37 33% 92%;
+    --card: 220 18% 14%;
+    --card-foreground: 37 33% 92%;
+    --popover: 220 18% 14%;
+    --popover-foreground: 37 33% 92%;
+    --primary: 37 33% 92%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 37 33% 92%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 37 20% 60%;
+    --accent: 43 52% 56%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 10 93% 60%;
+    --destructive-foreground: 37 33% 92%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 43 52% 56%;
+    --gold: 43 52% 56%;
+    --gold-foreground: 220 20% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    direction: rtl;
+    font-weight: 400;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Heebo', sans-serif;
+  }
+
+  p, li, span, blockquote, td, th, label, textarea, input {
+    font-weight: 400;
+  }
+}
+
+@layer utilities {
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #c7a457, #f0dfa0, #b38728, #e8d48b, #aa771c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gold-gradient-border {
+    border: 2px solid transparent;
+    background-image: linear-gradient(hsl(var(--background)), hsl(var(--background))), linear-gradient(135deg, #c7a457, #f0dfa0, #b38728, #e8d48b, #aa771c);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .frosted-glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 
+      0 8px 32px rgba(2, 67, 89, 0.08),
+      0 2px 8px rgba(2, 67, 89, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .frosted-glass {
+    background: rgba(30, 35, 50, 0.7);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      0 2px 8px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .frosted-glass-strong {
+    background: #f7f2ee;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+      0 16px 48px rgba(2, 67, 89, 0.15),
+      0 4px 16px rgba(2, 67, 89, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .dark .frosted-glass-strong {
+    background: hsl(220, 18%, 14%);
+    box-shadow: 
+      0 16px 48px rgba(0, 0, 0, 0.4),
+      0 4px 16px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .animate-accordion-content {
+    animation: accordion-fade-in 0.4s ease-out;
+  }
+
+  .paper-card {
+    background: linear-gradient(145deg, #fefefe, #f7f2ee);
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.06),
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    position: relative;
+  }
+
+  .paper-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
+
+@keyframes accordion-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
